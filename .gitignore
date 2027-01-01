@@ -1,0 +1,16 @@
+.venv/
+.venv-research/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.cache/
+catboost_info/
+.DS_Store
+
+# BOSS results are SMU's data and are not part of this repo.
+# Put your own Overall Results exports in data/raw/ and run `make data`.
+data/
+web/public/data/
+tests/fixtures/
+reports/*.json
+reports/instructor_merges.csv

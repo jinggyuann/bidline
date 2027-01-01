@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bidline</title>
+    <meta name="description" content="A bidding aid for SMU BOSS: what to bid, what it risks, and the evidence behind each number.">
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="assets/fonts/besley-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <script>
+        try {
+            const saved = localStorage.getItem("bidline.theme");
+            if (saved) {
+                document.documentElement.dataset.theme = saved;
+            }
+        } catch (error) {
+            /* Storage can be blocked; the OS theme then applies. */
+        }
+    </script>
+</head>
+<body>
+    <a class="skip" href="#main" id="skip-link">Skip to content</a>
+    <header class="top">
+        <a class="wordmark" href="#/choose" aria-label="Bidline, go to choose a course">Bidline</a>
+        <nav class="nav" aria-label="Main">
+            <a href="#/choose" data-nav="bid">Bid</a>
+            <a href="#/replay" data-nav="replay">Replay</a>
+            <a href="#/courses" data-nav="courses">Courses</a>
+            <a href="#/accuracy" data-nav="accuracy">Accuracy</a>
+        </nav>
+        <div class="top__you">
+            <a class="you" href="#/setup" id="you-link"></a>
+            <button class="theme" type="button" id="theme-toggle"></button>
+        </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <p class="sr-only" role="status" aria-live="polite" id="announce"></p>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

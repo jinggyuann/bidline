@@ -1,0 +1,146 @@
+/* Design tokens. Everything visual in the app reads from this file.
+    Colour pairs that share a chart were checked with the dataviz validator;
+    text pairs were checked against WCAG 2.2 AA. See docs/ui-plan.md. */
+
+@font-face {
+    font-family: "Besley";
+    src: url("../fonts/besley-latin-wght.woff2") format("woff2");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url("../fonts/hanken-grotesk-latin-wght.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+
+    /* Ledger paper and ink */
+    --paper: #EEF1EC;
+    --sheet: #F8FAF6;
+    --ink: #15211C;
+    --ink-2: #3F4E47;
+    --ink-3: #56655D;
+    --line: #CFD7D0;
+    --line-2: #7E8D85;
+
+    /* The bid zone: the only large saturated area in the product */
+    --zone: #F3DC57;
+    --zone-wash: #F6EDB6;
+
+    /* One meaning each, everywhere */
+    --min: #0F6C96;
+    --median: #B0650A;
+    --good: #17744E;
+    --bad: #BE3A2D;
+
+    /* Pending measurement hatch */
+    --hatch: #C3CCC5;
+
+
+    /* Type */
+    --font-figure: "Besley", "Rockwell", "Georgia", serif;
+    --font-text: "Hanken Grotesk", "Helvetica Neue", "Arial", sans-serif;
+    --size-hero: clamp(4.25rem, 3.1rem + 4.2vw, 6.25rem);
+    --size-title: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
+    --size-heading: 1.375rem;
+    --size-body: 1rem;
+    --size-small: 0.875rem;
+    --size-tick: 0.78125rem;
+
+    /* Space: a 4px base, doubling and a half */
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 24px;
+    --s-6: 32px;
+    --s-7: 48px;
+    --s-8: 72px;
+    --s-9: 112px;
+
+    /* Layout: the ledger. A stub column for words, a plot column for e$ */
+    --stub: minmax(0, 340px);
+    --gap-ledger: var(--s-7);
+    --page: 1280px;
+    --gutter: var(--s-6);
+
+    /* Radius by job, not one radius on everything */
+    --r-control: 5px;
+    --r-mark: 3px;
+
+    /* Motion. One vocabulary; js/motion.js reads these values.
+        instant: pressing, hovering
+        quick:   controls answering
+        settle:  a number or range moving to its new value
+        travel:  moving between screens
+        draw:    the one orchestrated first reveal of the ruler */
+    --d-instant: 90ms;
+    --d-quick: 160ms;
+    --d-settle: 320ms;
+    --d-travel: 420ms;
+    --d-draw: 900ms;
+    --e-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --e-leave: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #10201B;
+    --sheet: #172A24;
+    --ink: #E7EEE8;
+    --ink-2: #BCCAC1;
+    --ink-3: #9AAAA1;
+    --line: #2C4037;
+    --line-2: #6F8278;
+    --zone: #54470F;
+    --zone-wash: #28351D;
+    --min: #3C9FC2;
+    --median: #C4862B;
+    --good: #35A173;
+    --bad: #E05F4E;
+    --hatch: #33483F;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #10201B;
+        --sheet: #172A24;
+        --ink: #E7EEE8;
+        --ink-2: #BCCAC1;
+        --ink-3: #9AAAA1;
+        --line: #2C4037;
+        --line-2: #6F8278;
+        --zone: #54470F;
+        --zone-wash: #28351D;
+        --min: #3C9FC2;
+        --median: #C4862B;
+        --good: #35A173;
+        --bad: #E05F4E;
+        --hatch: #33483F;
+    }
+}
+
+@media (max-width: 900px) {
+    :root {
+        --gutter: var(--s-4);
+        --gap-ledger: var(--s-5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --d-instant: 1ms;
+        --d-quick: 1ms;
+        --d-settle: 1ms;
+        --d-travel: 1ms;
+        --d-draw: 1ms;
+    }
+}
